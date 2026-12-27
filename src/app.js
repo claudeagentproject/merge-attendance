@@ -175,3 +175,5 @@ document.querySelectorAll('#ask button').forEach(b => b.onclick = () => { count(
 addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drag'); });
 addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drag'); });
 addEventListener('drop', async e => { e.preventDefault(); document.body.classList.remove('drag'); if (e.dataTransfer.files.length) { if (sample) clear(); await add([...e.dataTransfer.files]); } });
+// A visit starts outside the site. Automated browsers are left out.
+if (!navigator.webdriver && !(document.referrer && new URL(document.referrer).host === location.host)) count('visit');

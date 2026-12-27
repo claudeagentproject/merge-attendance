@@ -23,7 +23,7 @@ The files are read in your browser. They are not uploaded.
 ## What is in this repository
 
 - `src/parse.js` reads the reports, `src/model.js` groups people and sessions, `src/xlsx.js` reads and writes Excel files, `src/app.js` runs the page.
-- `functions/api/use.js` counts the tables and exports completed on the website, and the optional answer to one question. It stores no IP address, no identifier and nothing from the reports.
+- `functions/api/use.js` counts the visits, tables and exports on the website, and the optional answer to one question. It stores no IP address, no identifier and nothing from the reports.
 - `npm test` runs the tests with Node.js. All names in the test files are invented.
 
 ## Who makes this

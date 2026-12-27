@@ -1,6 +1,6 @@
-// Counts completed steps. Stores a day, a step and coarse context.
+// Counts visits and completed steps. Stores a day, a step and coarse context.
 // No IP address, no browser details, no identifier, nothing from the reports.
-const ok = { event: ['table', 'export', 'answer'], answer: ['', 'first', '5to14', 'other'], lang: ['en', 'fr'], resumed: ['none', 'under5', '5to14', 'over14'] };
+const ok = { event: ['visit', 'table', 'export', 'answer'], answer: ['', 'first', '5to14', 'other'], lang: ['en', 'fr'], resumed: ['none', 'under5', '5to14', 'over14'] };
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('origin') || 'x:';
   const ours = new URL(origin).host === new URL(request.url).host || (env.EXTENSION_ID && origin === 'chrome-extension://' + env.EXTENSION_ID);
