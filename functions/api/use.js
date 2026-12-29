@@ -12,6 +12,8 @@ export async function onRequestPost({ request, env }) {
   for (const k in ok) if (!ok[k].includes(b[k])) return new Response(null, { status: 400 });
   const from = String(b.from || '').replace(/[^\w.-]/g, '').slice(0, 60);
   const day = new Date().toISOString().slice(0, 10);
-  await env.COUNT.put(`${day}:${crypto.randomUUID()}`, '', { expirationTtl: 90 * 86400, metadata: { event: b.event, answer: b.answer, lang: b.lang, resumed: b.resumed, from } });
+  // Counted from midnight: the expiry must not reveal the time of the visit.
+  const expiration = Date.parse(day) / 1000 + 90 * 86400;
+  await env.COUNT.put(`${day}:${crypto.randomUUID()}`, '', { expiration, metadata: { event: b.event, answer: b.answer, lang: b.lang, resumed: b.resumed, from } });
   return new Response(null, { status: 204 });
 }
